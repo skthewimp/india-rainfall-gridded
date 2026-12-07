@@ -269,7 +269,9 @@ A straight slope is too crude here. Give the model five-year means and ask it
 to describe the shape: rises, falls, plateaus, reversals, and the recent move.
 One call for all nine cities.
 
-```{r, fig.width=14, fig.height=12, out.width='100%'}
+```{r, out.width='100%'}
+#| fig-width: 14
+#| fig-height: 12
 city_yearly %>%
   mutate(period_start = 1901 + 5 * ((year - 1901) %/% 5)) %>%
   summarise(
@@ -407,7 +409,9 @@ city_yearly_plot %>%
 Repeat the nine-city comparison for post-1950 data only. Five-year periods now
 begin in 1951, so the trend summaries and panel averages use 1951–2025 throughout.
 
-```{r, fig.width=14, fig.height=12, out.width='100%'}
+```{r, out.width='100%'}
+#| fig-width: 14
+#| fig-height: 12
 city_yearly %>%
   filter(year > 1950) -> city_yearly_post1950
 

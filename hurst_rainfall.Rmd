@@ -152,7 +152,9 @@ Before looking at cumulative departures, compare the annual totals directly.
 Each panel has its own horizontal mean line, so the year-to-year variability is
 visible without mixing cities with very different rainfall levels.
 
-```{r, fig.width=10, fig.height=8}
+```{r}
+#| fig-width: 10
+#| fig-height: 8
 city_yearly %>%
   summarise(mean_mm = mean(annual_mm), .by = city) -> city_means
 
@@ -190,7 +192,9 @@ city's own 1951-2024 mean, so the vertical span is directly comparable as the
 storage range `R` (though the panels use free y-scales so each city's shape stays
 readable).
 
-```{r, fig.width=10, fig.height=8}
+```{r}
+#| fig-width: 10
+#| fig-height: 8
 city_yearly %>%
   group_by(city) %>%
   arrange(year, .by_group = TRUE) %>%
@@ -297,7 +301,9 @@ all well above the Nile's ~0.7, so wet and dry years genuinely clump. Hyderabad
 The concrete dam number, ranked. How many years of its own average rainfall each
 city would have to bank to always release the mean.
 
-```{r, fig.width=9, fig.height=6}
+```{r}
+#| fig-width: 9
+#| fig-height: 6
 hurst_tbl %>%
   mutate(city = fct_reorder(city, store_years)) %>%
   ggplot(aes(store_years, city)) +

@@ -81,7 +81,9 @@ zone_labels <- c(
 The annual series keeps the year-to-year variation visible. The open point marks
 provisional 2025 data.
 
-```{r, fig.width=10, fig.height=9}
+```{r}
+#| fig-width: 10
+#| fig-height: 9
 annual_plot <- annual %>%
   filter(year >= 1951) %>%
   mutate(zone_id = factor(zone_id, levels = zone_order)) %>%
@@ -180,7 +182,9 @@ The volume comparison includes every checkpoint. The whole-basin and downstream
 main-stem checkpoints are cumulative upstream areas; the branch checkpoints are
 separate upstream catchments, so their volumes should not be added together.
 
-```{r, fig.width=10, fig.height=8}
+```{r}
+#| fig-width: 10
+#| fig-height: 8
 checkpoint_monthly <- monthly_volume %>%
   filter(as.character(zone_id) %in% zone_order) %>%
   mutate(
